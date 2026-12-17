@@ -6,115 +6,617 @@
   <title>New Shop Fashion by Thiri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #08080A;
+      --bg-outer: #080A0F;
+      --sky-soft: #E9F4FF;
       --card-top: #FFFFFF;
-      --card-mid: #FBF7EE;
+      --card-mid: #FBF9F2;
       --card-bot: #F3E6C8;
+      --gold-1: #E3C784;
       --gold-2: #C59F52;
+      --gold-3: #967027;
       --ink-dark: #1E1A14;
       --ink-gold: #8E6A26;
-      --ink-muted: #4E463A;
+      --ink-muted: #524A3E;
       --border-soft: rgba(180, 142, 68, 0.25);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg-outer); color: var(--ink-dark); font-family: 'Noto Sans Myanmar', 'Plus Jakarta Sans', sans-serif; min-height: 100vh; }
-    #welcome-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px; background: var(--bg-outer); }
-    .welcome-card { width: 100%; max-width: 440px; min-height: 78vh; border-radius: 28px; background: linear-gradient(180deg, var(--card-top) 0%, var(--card-mid) 56%, var(--card-bot) 100%); padding: 56px 28px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
-    .welcome-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.55rem; color: var(--ink-gold); margin-bottom: 14px; }
-    .welcome-brand { font-family: 'Cormorant Garamond', 'Cinzel', serif; font-size: clamp(2.1rem, 8vw, 2.85rem); font-weight: 700; line-height: 1.12; background: linear-gradient(180deg, #D5B263 0%, #B88E3D 55%, #967027 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 22px; }
-    .gold-divider { width: 110px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); margin-bottom: 24px; }
-    .welcome-myanmar { font-size: 1.05rem; line-height: 1.75; color: var(--ink-dark); font-weight: 500; max-width: 330px; margin-bottom: 34px; }
-    .btn-enter-shop { border: none; border-radius: 999px; padding: 15px 34px; background: linear-gradient(90deg, #D9B76C 0%, #C59F52 50%, #B0883B 100%); color: #FFFDF8; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 10px 24px rgba(159, 123, 51, 0.35); }
-    #shop-screen { display: none; min-height: 100vh; background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 65%, #F4E9CE 100%); padding-bottom: 64px; }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-soft); }
-    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .shop-title { font-family: 'Cormorant Garamond', 'Cinzel', serif; font-size: 1.45rem; font-weight: 700; color: var(--ink-gold); }
-    .topbar-actions { display: flex; align-items: center; gap: 10px; }
-    .btn-back-welcome { background: #FFFDF8; border: 1px solid var(--border-soft); color: var(--ink-dark); border-radius: 999px; padding: 8px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-    .admin-logo-btn { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold-2); background: linear-gradient(145deg, #FFFDF8, #F4E6C6); color: var(--ink-gold); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 16px rgba(159, 123, 51, 0.2); }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 0; }
-    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; gap: 10px; flex-wrap: wrap; }
-    .section-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; color: var(--ink-dark); }
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .product-card { background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 28px rgba(130, 98, 36, 0.1); display: flex; flex-direction: column; }
-    .product-img { width: 100%; height: 260px; object-fit: cover; background: #F6EFE0; }
-    .product-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .product-name { font-size: 1.08rem; font-weight: 700; color: var(--ink-dark); }
-    .product-price { font-size: 1rem; font-weight: 700; color: var(--ink-gold); }
-    .product-note { font-size: 0.92rem; color: var(--ink-muted); white-space: pre-line; }
-    .card-actions { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; }
-    .btn-sm-del { border: 1px solid rgba(185, 28, 28, 0.25); background: #FEF2F2; color: #B91C1C; border-radius: 10px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 90; background: rgba(8, 8, 10, 0.72); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    body { background: var(--bg-outer); color: var(--ink-dark); font-family: 'Noto Sans Myanmar', 'Plus Jakarta Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+    /* 1. Welcome Screen with Soft Sky Blue & Butterfly Animation */
+    #welcome-screen {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: linear-gradient(180deg, #0D141F 0%, #101622 100%);
+      overflow: hidden;
+    }
+    .welcome-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 82vh;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(168, 214, 255, 0.55) 0%, rgba(233, 244, 255, 0.25) 36%, transparent 65%),
+        radial-gradient(circle at 86% 22%, rgba(186, 224, 255, 0.48) 0%, transparent 55%),
+        linear-gradient(180deg, #F7FBFF 0%, var(--card-top) 35%, var(--card-mid) 68%, var(--card-bot) 100%);
+      padding: 52px 26px 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    #butterfly-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+    .butterfly {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      filter: drop-shadow(0 4px 10px rgba(96, 165, 250, 0.35));
+      animation: flyToCenter 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .butterfly svg {
+      width: 100%;
+      height: 100%;
+      animation: wingFlap 0.32s ease-in-out infinite alternate;
+    }
+    @keyframes wingFlap {
+      from { transform: scaleX(1) rotate(-6deg); }
+      to { transform: scaleX(0.45) rotate(8deg); }
+    }
+    @keyframes flyToCenter {
+      0% { opacity: 0; transform: translate(var(--start-x), var(--start-y)) scale(0.75) rotate(var(--rot)); }
+      18% { opacity: 0.95; }
+      72% { opacity: 0.95; transform: translate(var(--mid-x), var(--mid-y)) scale(1.05) rotate(0deg); }
+      100% { opacity: 0; transform: translate(0px, -90px) scale(0.25) rotate(12deg); }
+    }
+    .welcome-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .welcome-reveal {
+      opacity: 0;
+      transform: translateY(16px) scale(0.95);
+      filter: blur(8px);
+      animation: textMaterialize 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.7s forwards;
+    }
+    @keyframes textMaterialize {
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .welcome-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.55rem; color: var(--ink-gold); margin-bottom: 12px; }
+    .welcome-brand {
+      font-family: 'Cormorant Garamond', 'Cinzel', serif;
+      font-size: clamp(2.15rem, 8.2vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.12;
+      background: linear-gradient(180deg, #D5B263 0%, #B88E3D 55%, #967027 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .gold-divider { width: 112px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); margin: 0 auto 22px; }
+    .welcome-myanmar { font-size: 1.03rem; line-height: 1.78; color: var(--ink-dark); font-weight: 500; max-width: 330px; margin-bottom: 34px; }
+    .btn-enter-shop {
+      border: none;
+      border-radius: 999px;
+      padding: 15px 34px;
+      background: linear-gradient(90deg, #D9B76C 0%, #C59F52 50%, #B0883B 100%);
+      color: #FFFDF8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(159, 123, 51, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .btn-enter-shop:hover { transform: translateY(-2px); }
+
+    /* 2. Shop View */
+    #shop-screen {
+      display: none;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(206, 232, 255, 0.4) 0%, transparent 45%),
+        linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 55%, #F4E9CE 100%);
+      padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .brand-t-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #D5B263, #A98234);
+      color: #FFFFFF;
+      font-family: 'Cormorant Garamond', 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(159, 123, 51, 0.28);
+    }
+    .brand-text-main { font-family: 'Cormorant Garamond', 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: var(--ink-dark); line-height: 1.05; }
+    .brand-text-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; color: var(--ink-gold); margin-top: 2px; }
+    .admin-logo-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .admin-logo-btn.signed-in {
+      border-color: var(--gold-2);
+      background: linear-gradient(145deg, #FFFDF8, #F4E6C6);
+      color: var(--ink-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 18px 26px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ink-gold);
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 8vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+    }
+    .hero-title span { font-style: italic; color: var(--gold-2); display: block; }
+    .hero-desc { font-size: 0.96rem; line-height: 1.75; color: var(--ink-muted); max-width: 440px; margin: 0 auto 24px; }
+    .hero-btns { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .btn-view-col {
+      width: 100%;
+      max-width: 240px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      background: linear-gradient(90deg, #D9B76C 0%, #C59F52 100%);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(159, 123, 51, 0.28);
+    }
+    .btn-order-tg-outline {
+      width: 100%;
+      max-width: 240px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      color: var(--ink-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Filter & Search */
+    .container { max-width: 1120px; margin: 0 auto; padding: 12px 16px 0; }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #9F7631;
+      border-color: #9F7631;
+      color: #FFFFFF;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 220px; }
+    .search-wrap input {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #9A8F7E; pointer-events: none; }
+    .admin-bar-btn {
+      display: none;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Product Grid (Supports up to 120 items cleanly) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(130, 98, 36, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-img { width: 100%; height: 270px; object-fit: cover; background: #F5EFE2; }
+    .product-body { padding: 15px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .product-cat-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-gold);
+      background: #FBF4E4;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .product-name { font-size: 1.05rem; font-weight: 700; color: var(--ink-dark); }
+    .product-price { font-size: 1rem; font-weight: 700; color: var(--gold-3); }
+    .product-size { font-size: 0.86rem; font-weight: 600; color: #365373; background: #EFF6FF; border: 1px solid #DBEAFE; padding: 4px 10px; border-radius: 8px; align-self: flex-start; }
+    .product-note { font-size: 0.88rem; color: var(--ink-muted); white-space: pre-line; line-height: 1.5; }
+    .product-footer { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .btn-card-tg {
+      text-decoration: none;
+      text-align: center;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #D5B263, #B38A3A);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sm-del {
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      background: #FEF2F2;
+      color: #B91C1C;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .load-more-wrap { text-align: center; margin-top: 26px; }
+    .btn-load-more {
+      border: 1.5px solid var(--gold-2);
+      background: #FFFFFF;
+      color: var(--ink-gold);
+      border-radius: 999px;
+      padding: 11px 28px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Floating Telegram Button */
+    .fab-tg {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 35;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #D9B76C, #B0883B);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 26px rgba(159, 123, 51, 0.4);
+      text-decoration: none;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(8, 10, 15, 0.72);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
     .modal-backdrop.open { display: flex; }
-    .modal-box { width: 100%; max-width: 480px; background: linear-gradient(180deg, #FFFFFF 0%, #FBF7EE 100%); border: 1px solid var(--border-soft); border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); max-height: 90vh; overflow-y: auto; }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBF7EE 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
     .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .modal-top h3 { font-size: 1.15rem; font-weight: 700; color: var(--ink-dark); }
     .close-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-soft); background: #FFFFFF; font-size: 1.1rem; cursor: pointer; }
-    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field-group label { font-size: 0.88rem; font-weight: 600; color: var(--ink-dark); }
-    input, textarea { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(159, 123, 51, 0.35); background: #FFFFFF; color: var(--ink-dark); font-family: inherit; font-size: 0.94rem; }
-    .btn-primary { width: 100%; border: none; border-radius: 12px; padding: 12px 16px; background: linear-gradient(90deg, #D5B263, #B38A3A); color: #FFFFFF; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
-    .btn-secondary { border: 1px solid var(--border-soft); border-radius: 12px; padding: 10px 14px; background: #FFFFFF; color: var(--ink-dark); font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
+    .field-group label { font-size: 0.86rem; font-weight: 600; color: var(--ink-dark); }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(159, 123, 51, 0.35);
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, #D5B263, #B38A3A);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .preview-box { margin-top: 8px; width: 100%; max-height: 200px; object-fit: cover; border-radius: 12px; display: none; border: 1px solid var(--border-soft); }
-    .msg-error { color: #B91C1C; font-size: 0.85rem; margin-top: 8px; min-height: 20px; }
+    .msg-error { color: #B91C1C; font-size: 0.85rem; margin-top: 8px; min-height: 18px; }
   </style>
 </head>
 <body>
+  <!-- 1. Welcome Screen -->
   <section id="welcome-screen">
     <div class="welcome-card">
-      <div class="welcome-italic">Welcome to</div>
-      <h1 class="welcome-brand">New Shop Fashion<br />by Thiri</h1>
-      <div class="gold-divider"></div>
-      <p class="welcome-myanmar">သပ်ရပ်လှပပြီး ခေတ်မီဆန်းသစ်တဲ့ ဖက်ရှင်အထည်များကို အထူးသင့်တော်သော ဈေးနှုန်းများဖြင့် ရွေးချယ်ဝယ်ယူလိုက်ပါ။</p>
-      <button type="button" class="btn-enter-shop" id="enter-shop-btn"><span>ENTER SHOP</span><span>&rarr;</span></button>
+      <div id="butterfly-layer" aria-hidden="true"></div>
+      <div class="welcome-content">
+        <div class="welcome-reveal">
+          <div class="welcome-italic">Welcome to</div>
+          <h1 class="welcome-brand">New Shop Fashion<br />by Thiri</h1>
+        </div>
+        <div class="gold-divider"></div>
+        <p class="welcome-myanmar">
+          သပ်ရပ်လှပပြီး ခေတ်မီဆန်းသစ်တဲ့ ဖက်ရှင်အထည်များကို အထူးသင့်တော်သော ဈေးနှုန်းများဖြင့် ရွေးချယ်ဝယ်ယူလိုက်ပါ။
+        </p>
+        <button type="button" class="btn-enter-shop" id="enter-shop-btn">
+          <span>ENTER SHOP</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
     </div>
   </section>
 
+  <!-- 2. Main Shop View -->
   <section id="shop-screen">
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="shop-title">New Shop Fashion by Thiri</div>
-        <div class="topbar-actions">
-          <button type="button" class="btn-back-welcome" id="back-welcome-btn">Welcome</button>
-          <button type="button" class="admin-logo-btn" id="admin-logo-btn" title="Admin Login" aria-label="Admin Login">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          </button>
+        <div class="brand-left">
+          <div class="brand-t-logo">T</div>
+          <div>
+            <div class="brand-text-main">New Shop Fashion</div>
+            <div class="brand-text-sub">BY THIRI</div>
+          </div>
         </div>
+        <button type="button" class="admin-logo-btn" id="admin-logo-btn" title="Admin Access" aria-label="Admin Access">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </button>
       </div>
     </header>
-    <main class="container">
-      <div class="section-head">
-        <h2>Fashion Collection</h2>
-        <button type="button" class="btn-secondary" id="open-add-modal-btn" style="display: none;">+ ပစ္စည်းအသစ်ထည့်ရန်</button>
+
+    <section class="hero">
+      <div class="hero-badge">&#128081; NEW COLLECTION</div>
+      <h2 class="hero-title">Elegance in Every <span>Detail</span></h2>
+      <p class="hero-desc">
+        ကြိုက်နှစ်သက်ရာ အထည်များကို အောက်ပါ Telegram ခလုတ်လေးနှိပ်ပြီး ဆိုင်ရှင်ထံ တိုက်ရိုက် ဆက်သွယ်မှာယူ နိုင်ပါတယ်ရှင်။
+      </p>
+      <div class="hero-btns">
+        <button type="button" class="btn-view-col" id="view-col-btn">View Collection &darr;</button>
+        <a class="btn-order-tg-outline" href="https://t.me/thiri09875" target="_blank" rel="noopener noreferrer">
+          &#9992; Order on Telegram
+        </a>
       </div>
+    </section>
+
+    <main class="container" id="collection-anchor">
+      <div class="filter-bar" id="filter-bar">
+        <button type="button" class="filter-btn active" data-cat="All Items">All Items</button>
+        <button type="button" class="filter-btn" data-cat="Dress">Dress</button>
+        <button type="button" class="filter-btn" data-cat="Top & Blouse">Top &amp; Blouse</button>
+        <button type="button" class="filter-btn" data-cat="Set">Set</button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="search-input" placeholder="Search fashion..." />
+        </div>
+        <button type="button" class="admin-bar-btn" id="open-add-btn">+ ပစ္စည်းအသစ်ထည့်ရန်</button>
+      </div>
+
       <div class="product-grid" id="product-grid"></div>
+      <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+        <button type="button" class="btn-load-more" id="load-more-btn">နောက်ထပ် အထည်များ ကြည့်ရန်</button>
+      </div>
     </main>
+
+    <a class="fab-tg" href="https://t.me/thiri09875" target="_blank" rel="noopener noreferrer" aria-label="Order on Telegram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </a>
   </section>
 
+  <!-- 3. Admin Login Modal (No PIN, No Hardcoded Email) -->
   <div class="modal-backdrop" id="login-modal">
     <div class="modal-box">
-      <div class="modal-top"><h3>Admin Login</h3><button type="button" class="close-btn" id="close-login-btn">&times;</button></div>
+      <div class="modal-top">
+        <h3>Admin Access</h3>
+        <button type="button" class="close-btn" id="close-login-btn">&times;</button>
+      </div>
       <form id="login-form">
-        <div class="field-group"><label for="login-email">Email</label><input type="email" id="login-email" required placeholder="admin@example.com" /></div>
-        <div class="field-group"><label for="login-password">Password</label><input type="password" id="login-password" required placeholder="••••••••" /></div>
+        <div class="field-group">
+          <label for="login-email">Admin Email</label>
+          <input type="email" id="login-email" required placeholder="Admin Email" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="Admin Password" />
+        </div>
         <button type="submit" class="btn-primary">Sign In</button>
         <div class="msg-error" id="login-error"></div>
       </form>
     </div>
   </div>
-  
+
+  <!-- 4. Admin Add Item Modal -->
   <div class="modal-backdrop" id="item-modal">
     <div class="modal-box">
-      <div class="modal-top"><h3>ပစ္စည်းအသစ် ထည့်သွင်းရန်</h3><button type="button" class="close-btn" id="close-item-btn">&times;</button></div>
+      <div class="modal-top">
+        <h3>ပစ္စည်းအသစ် ထည့်သွင်းရန်</h3>
+        <button type="button" class="close-btn" id="close-item-btn">&times;</button>
+      </div>
       <form id="item-form">
-        <div class="field-group"><label for="item-name">အထည်အမည်</label><input type="text" id="item-name" required placeholder="ဥပမာ - Silk Dress Set" /></div>
-        <div class="field-group"><label for="item-price">ဈေးနှုန်း</label><input type="text" id="item-price" required placeholder="ဥပမာ - 25,000 MMK / 350 THB" /></div>
-        <div class="field-group"><label for="item-file">ပုံထည့်ရန် (ဖုန်း/ကွန်ပျူတာမှ ရွေးရန်)</label><input type="file" id="item-file" accept="image/*" /></div>
-        <div class="field-group"><label for="item-url">သို့မဟုတ် ပုံ Link (Image URL)</label><input type="url" id="item-url" placeholder="https://..." /><img id="item-preview" class="preview-box" alt="Preview" /></div>
-        <div class="field-group"><label for="item-note">မှတ်ချက်</label><textarea id="item-note" rows="3" placeholder="အရွယ်အစား၊ အရောင်၊ မှာယူမှု မှတ်ချက်များ..."></textarea></div>
+        <div class="field-group">
+          <label for="item-name">အထည်အမည်</label>
+          <input type="text" id="item-name" required placeholder="ဥပမာ - Royal Silk Dress" />
+        </div>
+        <div class="field-group">
+          <label for="item-cat">အမျိုးအစား</label>
+          <select id="item-cat">
+            <option value="Dress">Dress</option>
+            <option value="Top & Blouse">Top &amp; Blouse</option>
+            <option value="Set">Set</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="item-price">ဈေးနှုန်း</label>
+          <input type="text" id="item-price" required placeholder="ဥပမာ - 35,000 MMK / 390 THB" />
+        </div>
+        <div class="field-group">
+          <label for="item-size">Size (S / M / L စသဖြင့်)</label>
+          <input type="text" id="item-size" required placeholder="ဥပမာ - S, M, L (သို့) Free Size" />
+        </div>
+        <div class="field-group">
+          <label for="item-file">ပုံထည့်ရန် (ဖုန်း/ကွန်ပျူတာမှ ရွေးရန်)</label>
+          <input type="file" id="item-file" accept="image/*" />
+        </div>
+        <div class="field-group">
+          <label for="item-url">သို့မဟုတ် ပုံ Link (Image URL)</label>
+          <input type="url" id="item-url" placeholder="https://..." />
+          <img id="item-preview" class="preview-box" alt="Preview" />
+        </div>
+        <div class="field-group">
+          <label for="item-note">မှတ်ချက်</label>
+          <textarea id="item-note" rows="3" placeholder="အရောင်၊ အထည်သား၊ အသေးစိတ် မှတ်ချက်များ..."></textarea>
+        </div>
         <div style="display: flex; gap: 10px; align-items: center;">
           <button type="submit" class="btn-primary">သိမ်းဆည်းမည်</button>
           <button type="button" class="btn-secondary" id="logout-btn">ထွက်ရန်</button>
@@ -123,35 +625,91 @@
       </form>
     </div>
   </div>
-    <script type="module">
-    const STORAGE_KEY = "new_shop_fashion_by_thiri_items_v1";
-    const DEFAULT_PRODUCTS = [
-      { id: "sample-1", name: "Royal Gold Silk Set", price: "38,000 MMK", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80", note: "အရောင် - Gold / Cream။ သပ်ရပ်ပြီး ခေတ်မီသော ဒီဇိုင်း။" },
-      { id: "sample-2", name: "Champagne Elegance Dress", price: "32,000 MMK", image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80", note: "အထည်သား ပျော့ပြောင်းပြီး ပွဲတက်နှင့် နေ့စဉ်ဝတ် သင့်တော်ပါသည်။" }
+    <script>
+    const TELEGRAM_USER = "thiri09875";
+    const MAX_ITEMS = 120;
+    const PAGE_SIZE = 12;
+    const STORAGE_KEY = "new_shop_fashion_thiri_v2";
+
+    const DEFAULT_ITEMS = [
+      {
+        id: "sample-1",
+        name: "Champagne Silk Dress",
+        category: "Dress",
+        price: "38,000 MMK",
+        size: "S, M, L",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+        note: "အထည်သား ပျော့ပြောင်းပြီး ပွဲတက်နှင့် နေ့စဉ်ဝတ် သင့်တော်ပါသည်။"
+      },
+      {
+        id: "sample-2",
+        name: "Ivory Pearl Top & Blouse",
+        category: "Top & Blouse",
+        price: "25,000 MMK",
+        size: "S, M, L",
+        image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80",
+        note: "သပ်ရပ်လှပသော အဖြူ/ရွှေရောင် စပ်ဒီဇိုင်း။"
+      }
     ];
 
-    let isAdminLoggedIn = false;
-    let uploadedImageDataUrl = "";
+    let isAdmin = false;
+    let activeCategory = "All Items";
+    let visibleCount = PAGE_SIZE;
+    let uploadedDataUrl = "";
+
+    // Butterfly Animation on Welcome Screen
+    function spawnButterflies() {
+      const layer = document.getElementById("butterfly-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+      const colors = ["#7CC4FA", "#B9E2FE", "#E5C67B", "#93C5FD", "#D8B467"];
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("div");
+        b.className = "butterfly";
+        const angle = (Math.PI * 2 * i) / count;
+        const startX = Math.cos(angle) * (150 + Math.random() * 80);
+        const startY = Math.sin(angle) * (190 + Math.random() * 90);
+        const midX = Math.cos(angle + 0.6) * (45 + Math.random() * 35);
+        const midY = -95 + Math.sin(angle) * 35;
+        b.style.left = "calc(50% - 12px)";
+        b.style.top = "calc(50% - 12px)";
+        b.style.setProperty("--start-x", `${startX}px`);
+        b.style.setProperty("--start-y", `${startY}px`);
+        b.style.setProperty("--mid-x", `${midX}px`);
+        b.style.setProperty("--mid-y", `${midY}px`);
+        b.style.setProperty("--rot", `${(Math.random() - 0.5) * 60}deg`);
+        b.style.animationDelay = `${i * 0.11}s`;
+        const col = colors[i % colors.length];
+        b.innerHTML = `<svg viewBox="0 0 32 32" fill="${col}"><path d="M16 15C12 6 4 5 5 14c1 6 7 7 11 4 4 3 10 2 11-4 1-9-7-8-11 1zm0 2c-3 2-8 6-6 10 2 3 5-1 6-5 1 4 4 8 6 5 2-4-3-8-6-10z"/></svg>`;
+        layer.appendChild(b);
+      }
+    }
+    spawnButterflies();
 
     const welcomeScreen = document.getElementById("welcome-screen");
     const shopScreen = document.getElementById("shop-screen");
     const enterShopBtn = document.getElementById("enter-shop-btn");
-    const backWelcomeBtn = document.getElementById("back-welcome-btn");
+    const viewColBtn = document.getElementById("view-col-btn");
+    const collectionAnchor = document.getElementById("collection-anchor");
     const adminLogoBtn = document.getElementById("admin-logo-btn");
+    const openAddBtn = document.getElementById("open-add-btn");
     const loginModal = document.getElementById("login-modal");
-    const closeLoginBtn = document.getElementById("close-login-btn");
-    const loginForm = document.getElementById("login-form");
-    const loginError = document.getElementById("login-error");
     const itemModal = document.getElementById("item-modal");
+    const closeLoginBtn = document.getElementById("close-login-btn");
     const closeItemBtn = document.getElementById("close-item-btn");
-    const openAddModalBtn = document.getElementById("open-add-modal-btn");
+    const loginForm = document.getElementById("login-form");
     const itemForm = document.getElementById("item-form");
+    const loginError = document.getElementById("login-error");
+    const itemError = document.getElementById("item-error");
     const itemFile = document.getElementById("item-file");
     const itemUrl = document.getElementById("item-url");
     const itemPreview = document.getElementById("item-preview");
-    const itemError = document.getElementById("item-error");
     const logoutBtn = document.getElementById("logout-btn");
+    const searchInput = document.getElementById("search-input");
     const productGrid = document.getElementById("product-grid");
+    const loadMoreWrap = document.getElementById("load-more-wrap");
+    const loadMoreBtn = document.getElementById("load-more-btn");
 
     enterShopBtn.addEventListener("click", () => {
       welcomeScreen.style.display = "none";
@@ -159,101 +717,147 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    backWelcomeBtn.addEventListener("click", () => {
-      shopScreen.style.display = "none";
-      welcomeScreen.style.display = "flex";
+    viewColBtn.addEventListener("click", () => {
+      collectionAnchor.scrollIntoView({ behavior: "smooth" });
     });
 
-    function loadProducts() {
+    function loadItems() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
-          return DEFAULT_PRODUCTS;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ITEMS));
+          return DEFAULT_ITEMS;
         }
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : DEFAULT_PRODUCTS;
+        return Array.isArray(parsed) ? parsed : DEFAULT_ITEMS;
       } catch {
-        return DEFAULT_PRODUCTS;
+        return DEFAULT_ITEMS;
       }
     }
 
-    function saveProducts(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    function saveItems(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_ITEMS)));
     }
 
-    function escapeHtml(text = "") {
-      return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    function esc(s = "") {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function renderProducts() {
-      const items = loadProducts();
-      if (items.length === 0) {
-        productGrid.innerHTML = `<p style="color: var(--ink-muted);">ပစ္စည်း မရှိသေးပါ။</p>`;
+    function buildTelegramLink(item) {
+      const text = `မင်္ဂလာပါ။ ${item.name} (${item.price}, Size: ${item.size || "-"}) ကို မှာယူချင်ပါတယ်။`;
+      return `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderItems() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = loadItems().filter((item) => {
+        const matchCat = activeCategory === "All Items" || item.category === activeCategory;
+        const matchText = !query ||
+          (item.name || "").toLowerCase().includes(query) ||
+          (item.note || "").toLowerCase().includes(query) ||
+          (item.size || "").toLowerCase().includes(query) ||
+          (item.price || "").toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      const slice = filtered.slice(0, visibleCount);
+      if (slice.length === 0) {
+        productGrid.innerHTML = `<p style="color: var(--ink-muted);">ရှာဖွေထားသော အထည် မရှိသေးပါ။</p>`;
+        loadMoreWrap.style.display = "none";
         return;
       }
-      productGrid.innerHTML = items.map((item) => {
-        const imgSrc = item.image || DEFAULT_PRODUCTS[0].image;
+
+      productGrid.innerHTML = slice.map((item) => {
+        const imgSrc = item.image || DEFAULT_ITEMS[0].image;
+        const tgUrl = buildTelegramLink(item);
         return `
           <article class="product-card">
-            <img class="product-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+            <img class="product-img" src="${esc(imgSrc)}" alt="${esc(item.name)}" loading="lazy" />
             <div class="product-body">
-              <div class="product-name">${escapeHtml(item.name)}</div>
-              <div class="product-price">${escapeHtml(item.price)}</div>
-              ${item.note ? `<div class="product-note">${escapeHtml(item.note)}</div>` : ""}
-              ${isAdminLoggedIn ? `<div class="card-actions"><button type="button" class="btn-sm-del" data-delete-id="${escapeHtml(item.id)}">ဖျက်ရန်</button></div>` : ""}
+              <span class="product-cat-tag">${esc(item.category || "Dress")}</span>
+              <div class="product-name">${esc(item.name)}</div>
+              <div class="product-price">${esc(item.price)}</div>
+              ${item.size ? `<div class="product-size">Size: ${esc(item.size)}</div>` : ""}
+              ${item.note ? `<div class="product-note">${esc(item.note)}</div>` : ""}
+              <div class="product-footer">
+                <a class="btn-card-tg" href="${esc(tgUrl)}" target="_blank" rel="noopener noreferrer">&#9992; Order on Telegram</a>
+                ${isAdmin ? `<button type="button" class="btn-sm-del" data-del="${esc(item.id)}">ဖျက်ရန်</button>` : ""}
+              </div>
             </div>
           </article>
         `;
       }).join("");
 
-      document.querySelectorAll("[data-delete-id]").forEach((btn) => {
+      loadMoreWrap.style.display = filtered.length > visibleCount ? "block" : "none";
+
+      document.querySelectorAll("[data-del]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const targetId = btn.getAttribute("data-delete-id");
-          saveProducts(loadProducts().filter((p) => p.id !== targetId));
-          renderProducts();
+          const id = btn.getAttribute("data-del");
+          saveItems(loadItems().filter((x) => x.id !== id));
+          renderItems();
         });
       });
     }
 
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-cat");
+        visibleCount = PAGE_SIZE;
+        renderItems();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      visibleCount = PAGE_SIZE;
+      renderItems();
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      renderItems();
+    });
+
     function syncAdminUi() {
-      openAddModalBtn.style.display = isAdminLoggedIn ? "inline-flex" : "none";
-      renderProducts();
+      adminLogoBtn.classList.toggle("signed-in", isAdmin);
+      openAddBtn.style.display = isAdmin ? "inline-flex" : "none";
+      renderItems();
     }
 
     adminLogoBtn.addEventListener("click", () => {
       loginError.textContent = "";
       itemError.textContent = "";
-      if (isAdminLoggedIn) itemModal.classList.add("open");
+      if (isAdmin) itemModal.classList.add("open");
       else loginModal.classList.add("open");
     });
 
+    openAddBtn.addEventListener("click", () => itemModal.classList.add("open"));
     closeLoginBtn.addEventListener("click", () => loginModal.classList.remove("open"));
     closeItemBtn.addEventListener("click", () => itemModal.classList.remove("open"));
-    openAddModalBtn.addEventListener("click", () => itemModal.classList.add("open"));
 
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       loginError.textContent = "";
       const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
-      if (!email || !password) {
+      const pw = document.getElementById("login-password").value;
+      if (!email || !pw) {
         loginError.textContent = "Email နှင့် Password ထည့်ပါ။";
         return;
       }
-      isAdminLoggedIn = true;
+      isAdmin = true;
       loginModal.classList.remove("open");
       syncAdminUi();
       itemModal.classList.add("open");
     });
 
     logoutBtn.addEventListener("click", () => {
-      isAdminLoggedIn = false;
+      isAdmin = false;
       itemModal.classList.remove("open");
       syncAdminUi();
     });
 
-    function compressImageFile(file) {
+    function compressImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -269,7 +873,7 @@
             canvas.width = width;
             canvas.height = height;
             canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL("image/jpeg", 0.8));
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -283,8 +887,8 @@
       const file = itemFile.files?.[0];
       if (!file) return;
       try {
-        uploadedImageDataUrl = await compressImageFile(file);
-        itemPreview.src = uploadedImageDataUrl;
+        uploadedDataUrl = await compressImage(file);
+        itemPreview.src = uploadedDataUrl;
         itemPreview.style.display = "block";
       } catch {
         itemError.textContent = "ပုံဖတ်၍မရပါ။";
@@ -292,9 +896,9 @@
     });
 
     itemUrl.addEventListener("input", () => {
-      const url = itemUrl.value.trim();
-      if (url && !uploadedImageDataUrl) {
-        itemPreview.src = url;
+      const u = itemUrl.value.trim();
+      if (u && !uploadedDataUrl) {
+        itemPreview.src = u;
         itemPreview.style.display = "block";
       }
     });
@@ -302,25 +906,29 @@
     itemForm.addEventListener("submit", (e) => {
       e.preventDefault();
       itemError.textContent = "";
-      const name = document.getElementById("item-name").value.trim();
-      const price = document.getElementById("item-price").value.trim();
-      const note = document.getElementById("item-note").value.trim();
-      const finalImage = uploadedImageDataUrl || itemUrl.value.trim() || DEFAULT_PRODUCTS[0].image;
-      if (!name || !price) {
-        itemError.textContent = "အထည်အမည်နှင့် ဈေးနှုန်း ထည့်ပါ။";
+      const list = loadItems();
+      if (list.length >= MAX_ITEMS) {
+        itemError.textContent = `အထည်အရေအတွက် အများဆုံး ${MAX_ITEMS} ပြည့်သွားပါပြီ။`;
         return;
       }
-      const current = loadProducts();
-      current.unshift({ id: "item-" + Date.now(), name, price, image: finalImage, note });
-      saveProducts(current);
+      const name = document.getElementById("item-name").value.trim();
+      const category = document.getElementById("item-cat").value;
+      const price = document.getElementById("item-price").value.trim();
+      const size = document.getElementById("item-size").value.trim();
+      const note = document.getElementById("item-note").value.trim();
+      const image = uploadedDataUrl || itemUrl.value.trim() || DEFAULT_ITEMS[0].image;
+
+      list.unshift({ id: "item-" + Date.now(), name, category, price, size, note, image });
+      saveItems(list);
+
       itemForm.reset();
-      uploadedImageDataUrl = "";
+      uploadedDataUrl = "";
       itemPreview.style.display = "none";
       itemModal.classList.remove("open");
-      renderProducts();
+      renderItems();
     });
 
-    renderProducts();
+    renderItems();
   </script>
 </body>
 </html>

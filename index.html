@@ -6,7 +6,7 @@
   <title>New Shop Fashion by Thiri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-white: #FFFFFF;
@@ -32,6 +32,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.65;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     /* Intro Luxury Splash Screen */
@@ -39,14 +40,14 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: linear-gradient(145deg, #FFFFFF 0%, #FDFBF7 55%, #F6EFE0 100%);
+      background: linear-gradient(145deg, #FFFFFF 0%, #FAF7F0 55%, #F3E8D0 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
     #intro-overlay.fade-out {
@@ -66,14 +67,14 @@
       font-size: 1.85rem;
       color: var(--gold-dark);
       background: #FFFFFF;
-      box-shadow: 0 10px 25px rgba(197, 160, 89, 0.2);
+      box-shadow: 0 10px 25px rgba(197, 160, 89, 0.22);
       margin-bottom: 22px;
       animation: pulseGold 2.4s infinite ease-in-out;
     }
 
     @keyframes pulseGold {
-      0%, 100% { transform: scale(1); box-shadow: 0 10px 25px rgba(197, 160, 89, 0.2); }
-      50% { transform: scale(1.04); box-shadow: 0 14px 34px rgba(197, 160, 89, 0.35); }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
     .intro-title {
@@ -106,4 +107,428 @@
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(154, 119, 52, 0.28);
-      transition: transform
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-dark);
+      border: 1px solid var(--border-gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-dark);
+    }
+
+    .brand span {
+      color: var(--gold-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 20px 36px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+    }
+
+    /* Collection Grid */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-gold);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: var(--text-dark);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-luxury);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #EFE9DC;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .card-price {
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Admin Panel */
+    #admin-panel {
+      display: none;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 24px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .status-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Intro Overlay -->
+  <div id="intro-overlay">
+    <div class="intro-crest">T</div>
+    <div class="intro-title">New Shop Fashion by Thiri</div>
+    <div class="intro-subtitle">Curated Elegance &amp; Timeless Style</div>
+    <button class="btn-gold" id="enter-site-btn">Enter Boutique</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">NEW SHOP <span>BY THIRI</span></div>
+      <div class="nav-actions">
+        <button class="btn-outline" id="admin-toggle-btn">Admin</button>
+        <button class="btn-gold" id="shop-now-btn">Collection</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">Signature Boutique Collection</div>
+    <h1>New Shop Fashion by Thiri</h1>
+    <p>Refined contemporary &amp; traditional fashion pieces selected with care. Browse our latest arrivals below.</p>
+    <p class="status-note" id="sync-status">Ready</p>
+  </section>
+
+  <!-- Admin Panel -->
+  <section id="admin-panel">
+    <h2 class="section-title">Admin Studio</h2>
+    <p class="status-note" id="admin-auth-status">Authorized Admin: smile18102002@gmail.com</p>
+
+    <div id="login-box" class="form-grid">
+      <input type="email" id="admin-email" placeholder="Admin Email (smile18102002@gmail.com)" value="smile18102002@gmail.com" />
+      <input type="password" id="admin-password" placeholder="Admin Password" />
+      <button class="btn-gold" id="login-btn">Sign In</button>
+    </div>
+
+    <div id="item-form-box" class="form-grid" style="display: none;">
+      <input type="text" id="item-name" placeholder="Item Name (e.g. Silk Evening Set)" />
+      <input type="text" id="item-price" placeholder="Price (e.g. 450 THB / 35,000 MMK)" />
+      <input type="url" id="item-image" placeholder="Image URL (https://...)" />
+      <textarea id="item-desc" rows="3" placeholder="Short description..."></textarea>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-gold" id="add-item-btn">Publish Item</button>
+        <button class="btn-outline" id="logout-btn">Sign Out</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="section" id="collection-section">
+    <div class="section-header">
+      <h2 class="section-title">Featured Arrivals</h2>
+    </div>
+    <div class="grid" id="products-grid"></div>
+  </main>
+
+  <script type="module">
+    const ADMIN_EMAIL = "smile18102002@gmail.com";
+
+    const DEFAULT_ITEMS = [
+      {
+        name: "Ivory Gold Silk Set",
+        price: "Featured",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+        desc: "Graceful tailored silhouette crafted for refined everyday and event styling."
+      },
+      {
+        name: "Champagne Luxe Dress",
+        price: "Featured",
+        image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80",
+        desc: "Soft warm tones with timeless drape and clean modern finish."
+      },
+      {
+        name: "Classic Pearl Ensemble",
+        price: "Featured",
+        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
+        desc: "Versatile boutique piece designed for effortless elegance."
+      }
+    ];
+
+    const introOverlay = document.getElementById("intro-overlay");
+    const enterSiteBtn = document.getElementById("enter-site-btn");
+    const shopNowBtn = document.getElementById("shop-now-btn");
+    const adminToggleBtn = document.getElementById("admin-toggle-btn");
+    const adminPanel = document.getElementById("admin-panel");
+    const productsGrid = document.getElementById("products-grid");
+    const syncStatus = document.getElementById("sync-status");
+
+    function closeIntro() {
+      if (introOverlay) {
+        introOverlay.classList.add("fade-out");
+      }
+    }
+
+    enterSiteBtn?.addEventListener("click", closeIntro);
+    setTimeout(closeIntro, 1800);
+
+    shopNowBtn?.addEventListener("click", () => {
+      closeIntro();
+      document.getElementById("collection-section")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    adminToggleBtn?.addEventListener("click", () => {
+      closeIntro();
+      const isVisible = adminPanel.style.display === "block";
+      adminPanel.style.display = isVisible ? "none" : "block";
+    });
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProducts(items) {
+      const list = Array.isArray(items) && items.length > 0 ? items : DEFAULT_ITEMS;
+      productsGrid.innerHTML = list.map((item) => {
+        const imgSrc = item.image && item.image.trim()
+          ? escapeHtml(item.image.trim())
+          : DEFAULT_ITEMS[0].image;
+        return `
+          <article class="card">
+            <img class="card-img" src="${imgSrc}" alt="${escapeHtml(item.name || "Fashion Item")}" loading="lazy" />
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(item.name || "Boutique Piece")}</h3>
+              <div class="card-price">${escapeHtml(item.price || "Contact for Price")}</div>
+              <p class="card-desc">${escapeHtml(item.desc || "")}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderProducts(DEFAULT_ITEMS);
+
+    // Optional Firebase/Firestore initialization with safe fallback so UI never blanks
+    try {
+      const [{ initializeApp }, { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }, { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp }] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+      ]);
+
+      const rawConfig = window.__firebase_config || window.firebaseConfig || null;
+      if (rawConfig) {
+        const firebaseConfig = typeof rawConfig === "string" ? JSON.parse(rawConfig) : rawConfig;
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = window.__app_id || "new-shop-fashion-by-thiri";
+        const itemsRef = collection(db, "artifacts", appId, "public", "data", "products");
+
+        const loginBox = document.getElementById("login-box");
+        const itemFormBox = document.getElementById("item-form-box");
+        const adminAuthStatus = document.getElementById("admin-auth-status");
+
+        onSnapshot(query(itemsRef, orderBy("createdAt", "desc")), (snap) => {
+          const docs = [];
+          snap.forEach((d) => docs.push(d.data()));
+          if (docs.length > 0) {
+            renderProducts(docs);
+          }
+          syncStatus.textContent = "Live Firestore Connected";
+        }, () => {
+          syncStatus.textContent = "Showing Boutique Showcase";
+        });
+
+        onAuthStateChanged(auth, (user) => {
+          const isAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+          loginBox.style.display = isAdmin ? "none" : "grid";
+          itemFormBox.style.display = isAdmin ? "grid" : "none";
+          adminAuthStatus.textContent = isAdmin
+            ? `Signed in as ${user.email}`
+            : `Authorized Admin: ${ADMIN_EMAIL}`;
+        });
+
+        document.getElementById("login-btn")?.addEventListener("click", async () => {
+          const email = document.getElementById("admin-email").value.trim();
+          const password = document.getElementById("admin-password").value;
+          try {
+            await signInWithEmailAndPassword(auth, email, password);
+          } catch (err) {
+            alert("Login failed: " + (err?.message || "Check credentials"));
+          }
+        });
+
+        document.getElementById("logout-btn")?.addEventListener("click", async () => {
+          await signOut(auth);
+        });
+
+        document.getElementById("add-item-btn")?.addEventListener("click", async () => {
+          const name = document.getElementById("item-name").value.trim();
+          const price = document.getElementById("item-price").value.trim();
+          const image = document.getElementById("item-image").value.trim();
+          const desc = document.getElementById("item-desc").value.trim();
+          if (!name) {
+            alert("Please enter an item name.");
+            return;
+          }
+          try {
+            await addDoc(itemsRef, {
+              name,
+              price,
+              image,
+              desc,
+              createdAt: serverTimestamp()
+            });
+            document.getElementById("item-name").value = "";
+            document.getElementById("item-price").value = "";
+            document.getElementById("item-image").value = "";
+            document.getElementById("item-desc").value = "";
+            alert("Item published.");
+          } catch (err) {
+            alert("Could not save item: " + (err?.message || "Permission error"));
+          }
+        });
+      } else {
+        syncStatus.textContent = "Boutique Showcase Ready";
+      }
+    } catch {
+      syncStatus.textContent = "Boutique Showcase Ready";
+    }
+  </script>
+</body>
+</html>
